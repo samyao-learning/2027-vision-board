@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>2027 Vision Board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, aspirational and a little loud
+   IDEA a printed poster collage pinned to a wall: flat colour tiles, each a dream for the year
+   PICTURE the board itself, a mosaic of category-coloured tiles with drawn motifs and live progress
+   COLOUR pure white (night #111) ground, ink, tomato / sun / cobalt / mint / pink / violet tiles
+   TYPE Unbounded display + Instrument Sans text
+   LAYOUT laptop: big 2027 title left, word of the year + progress right, board beneath, month line below; phone: stacked, board 1-2 columns */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#141414,#f4f1ea);--soft:light-dark(#6b6b6b,#a9a59c);--line:light-dark(#e6e3dc,#2c2c2a);--panel:light-dark(#f6f4ef,#1b1b1a);
+--health:#ff5a36;--travel:#2f4bff;--career:light-dark(#141414,#34332f);--money:#ffc531;--love:#ff8fc7;--growth:#16b87a;--home:#8a5cff;--joy:#ff9f1c}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,52px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,.disp{font-family:Unbounded,"Arial Black",sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:end}
+h1{font-size:clamp(76px,15vw,184px);font-weight:900}
+h1 small{display:block;letter-spacing:-.01em;word-spacing:.12em;font-size:clamp(20px,2.6vw,30px);font-weight:700;margin-top:10px}
+.cd{color:var(--soft);margin:12px 0 0}
+.word{background:var(--ink);color:var(--bg);border-radius:22px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.word label{font-size:13px;opacity:.75;display:block}
+.word input{all:unset;font:700 clamp(28px,3.6vw,44px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;width:100%;cursor:text}
+.word textarea{all:unset;display:block;width:100%;font-size:16px;line-height:1.45;margin-top:6px;cursor:text;field-sizing:content;min-height:2.9em}
+.word input:focus,.word textarea:focus{outline:2px dashed var(--money);outline-offset:4px}
+.ring{width:104px;height:104px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 22px Unbounded,sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:18px}
+.chip{font:600 15px "Instrument Sans",sans-serif;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:9px 14px;min-height:44px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.spacer{flex:1}
+.btn{font:700 15px "Instrument Sans",sans-serif;border:0;border-radius:99px;padding:11px 20px;min-height:44px;cursor:pointer;background:var(--health);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn:hover{filter:brightness(1.08)}.btn:active{transform:translateY(1px)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:190px;grid-auto-flow:dense;gap:14px}
+.tile{position:relative;overflow:hidden;border-radius:20px;background:var(--c);color:var(--t,#fff);padding:18px 20px;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s}
+.tile:hover{transform:rotate(-.6deg) scale(1.01)}
+.tile:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.tile.w{grid-column:span 2}.tile.t{grid-row:span 2}.tile.b{grid-column:span 2;grid-row:span 2}
+.tile.dragging{opacity:.35}
+.tile.done::after{content:"Done";position:absolute;top:16px;right:16px;font:700 13px Unbounded,sans-serif;border:2px solid currentColor;border-radius:8px;padding:3px 8px;transform:rotate(8deg)}
+.tile svg.m{position:absolute;right:-18px;bottom:-18px;width:min(62%,150px);opacity:.3;pointer-events:none}
+.tile.b svg.m,.tile.t svg.m{width:min(62%,240px)}
+.tile .cat{font-size:13px;font-weight:600;opacity:.85}
+.tile h3{font:700 clamp(18px,1.6vw,22px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em;margin:6px 0 0;max-width:85%;position:relative}
+.tile.b h3{font-size:clamp(24px,2.6vw,34px)}
+.tile p{margin:8px 0 0;font-size:15px;line-height:1.4;max-width:80%;position:relative;opacity:.92}
+.tile .ft{margin-top:auto;position:relative;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots span{width:12px;height:12px;border-radius:50%;border:2px solid currentColor}
+.dots span.on{background:currentColor}
+.empty{grid-column:1/-1;border:2px dashed var(--line);border-radius:20px;display:grid;place-items:center;color:var(--soft);text-align:center;padding:20px}
+.months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));border-top:2px solid var(--ink)}
+.mo{border-right:1px solid var(--line);padding:10px 8px 14px;min-height:150px}
+.mo:last-child{border-right:0}
+.mo h4{margin:0 0 8px;font:700 14px Unbounded,sans-serif}
+.mo.now h4{color:var(--health)}
+.pin{display:block;font-size:13px;line-height:1.3;margin-bottom:8px;padding-left:10px;border-left:4px solid var(--c);cursor:pointer;background:none;border-top:0;border-right:0;border-bottom:0;color:var(--ink);text-align:left;font-family:inherit;width:100%}
+.pin.done{text-decoration:line-through;color:var(--soft)}
+.sec{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin-bottom:14px}
+.sec h2{font-size:clamp(24px,3vw,34px)}
+.sec p{margin:0;color:var(--soft)}
+.foot{color:var(--soft);font-size:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;border-top:1px solid var(--line)}
+dialog{border:0;border-radius:22px;padding:0;width:min(560px,calc(100vw - 32px));background:var(--bg);color:var(--ink);box-shadow:0 20px 60px #0004}
+dialog::backdrop{background:#0007}
+.dlg{padding:24px;display:grid;gap:14px}
+.dlg h2{font-size:24px}
+.f label{display:block;font-size:14px;font-weight:600;margin-bottom:4px}
+.f input,.f select,.f textarea{width:100%;font:16px "Instrument Sans",sans-serif;padding:10px 12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{outline:2px solid var(--travel);border-color:transparent}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.steps{display:grid;gap:6px}
+.step{display:flex;gap:8px;align-items:center}
+.step input[type=checkbox]{width:22px;height:22px;accent-color:var(--growth);flex:none}
+.step input[type=text]{flex:1}
+.x{border:0;background:none;color:var(--soft);font-size:22px;cursor:pointer;width:36px;height:36px;border-radius:50%}
+.x:hover{background:var(--panel);color:var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.acts .del{margin-right:auto;background:none;color:var(--health);padding-inline:4px}
+@media(max-width:900px){.board{grid-template-columns:repeat(2,minmax(0,1fr))}.months{grid-template-columns:repeat(6,minmax(0,1fr))}.mo:nth-child(6){border-right:0}.mo:nth-child(n+7){border-top:1px solid var(--line)}}
+@media(max-width:720px){.top{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.board{grid-auto-rows:170px}.tile.b{grid-row:span 2}.months{grid-template-columns:repeat(3,minmax(0,1fr))}.mo{min-height:110px}.mo:nth-child(3n){border-right:0}.mo:nth-child(6){border-right:0}.mo:nth-child(n+4){border-top:1px solid var(--line)}.word{grid-template-columns:minmax(0,1fr)}.ring{width:84px;height:84px}.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap top">
+  <div><h1>2027<small>My vision board</small></h1><p class="cd" id="cd"></p></div>
+  <div class="word">
+    <div class="ring" aria-label="Overall progress"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="none" stroke="currentColor" stroke-opacity=".2" stroke-width="12"/><circle id="arc" cx="50" cy="50" r="42" fill="none" stroke="var(--money)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 264"/></svg><b id="pct">0%</b></div>
+    <div><label for="w">Word of the year</label><input id="w" maxlength="18"><textarea id="mantra" rows="2" maxlength="140" aria-label="Mantra"></textarea></div>
+  </div>
+</div></header>
+
+<main class="band" style="padding-top:0"><div class="wrap">
+  <div class="bar" id="bar"></div>
+  <div class="board" id="board"></div>
+</div></main>
+
+<section class="band"><div class="wrap">
+  <div class="sec"><h2>Month by month</h2><p>Every vision pinned to the month you aim to reach it.</p></div>
+  <div class="months" id="months"></div>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+  <span>Saved in this browser. Drag tiles to rearrange; click one to edit. The board opens with sample visions.</span>
+  <span class="spacer"></span>
+  <button class="btn ghost" id="bk">Backup / restore</button>
+  <button class="btn ghost" id="rs">Reset to sample</button>
+</div></footer>
+
+<dialog id="dlg"><form class="dlg" id="frm" method="dialog">
+  <h2 id="dt">New vision</h2>
+  <div class="f"><label for="ft">Vision</label><input id="ft" required maxlength="60" placeholder="Run a half marathon"></div>
+  <div class="f"><label for="fn">Why it matters</label><textarea id="fn" rows="2" maxlength="160"></textarea></div>
+  <div class="row">
+    <div class="f"><label for="fc">Area of life</label><select id="fc"></select></div>
+    <div class="f"><label for="fm">Target month</label><select id="fm"></select></div>
+  </div>
+  <div class="f"><label for="fs">Tile size</label><select id="fs"><option value="s">Small</option><option value="w">Wide</option><option value="t">Tall</option><option value="b">Big</option></select></div>
+  <div class="f"><label>Milestones</label><div class="steps" id="steps"></div>
+    <button type="button" class="btn ghost" id="addStep" style="margin-top:8px">+ Add milestone</button></div>
+  <div class="acts">
+    <button type="button" class="btn del" id="del">Delete</button>
+    <button type="button" class="btn ghost" id="cancel">Cancel</button>
+    <button type="submit" class="btn" id="save">Save</button>
+  </div>
+</form></dialog>
+
+<dialog id="bdlg"><div class="dlg">
+  <h2>Backup / restore</h2>
+  <p style="margin:0;color:var(--soft)">Copy this text somewhere safe. Paste a backup here and press Restore to load it on another device.</p>
+  <div class="f"><textarea id="bt" rows="8" aria-label="Backup data" style="font-family:ui-monospace,monospace;font-size:13px"></textarea></div>
+  <p id="bmsg" style="margin:0;font-size:14px" aria-live="polite"></p>
+  <div class="acts"><button class="btn ghost" id="bclose">Close</button><button class="btn ghost" id="bcopy">Copy</button><button class="btn" id="brest">Restore</button></div>
+</div></dialog>
+
+<script>
+{
+const CATS={health:["Health","#fff"],travel:["Travel","#fff"],career:["Career","#fff"],money:["Money","#141414"],love:["Love & people","#141414"],growth:["Growth","#fff"],home:["Home","#fff"],joy:["Joy","#141414"]};
+const MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const KEY="vision-board-2027";
+const SAMPLE={word:"Bloom",mantra:"Small steps, every day, in the direction of the life I want.",items:[
+{id:"a",cat:"travel",size:"b",month:9,title:"Two weeks in Japan",note:"Kyoto in autumn colour, onsen nights, the Nakasendo trail on foot.",steps:[{t:"Open travel fund",d:1},{t:"Save $4,000",d:0},{t:"Book flights",d:0},{t:"Learn 200 words of Japanese",d:0}]},
+{id:"b",cat:"health",size:"t",month:10,title:"Run a half marathon",note:"Strong, steady, finishing smiling.",steps:[{t:"Run 5k without stopping",d:1},{t:"Run 10k",d:0},{t:"Sign up for race",d:0},{t:"Finish 21.1 km",d:0}]},
+{id:"c",cat:"career",size:"w",month:6,title:"Lead my own project",note:"Pitch it, own it, ship it.",steps:[{t:"Write the proposal",d:0},{t:"Get sign-off",d:0},{t:"Ship v1",d:0}]},
+{id:"d",cat:"money",size:"s",month:12,title:"6-month safety net",note:"",steps:[{t:"Automate savings",d:1},{t:"3 months saved",d:0},{t:"6 months saved",d:0}]},
+{id:"e",cat:"growth",size:"s",month:12,title:"Read 24 books",note:"",steps:[{t:"6 books",d:0},{t:"12 books",d:0},{t:"18 books",d:0},{t:"24 books",d:0}]},
+{id:"f",cat:"love",size:"w",month:3,title:"Sunday dinners with family",note:"Phones away, long table, someone else's recipe each month.",steps:[{t:"Pick a regular date",d:1},{t:"Host the first one",d:0}]},
+{id:"g",cat:"home",size:"w",month:4,title:"A room full of plants",note:"",steps:[{t:"Clear the corner",d:0},{t:"Buy 5 plants",d:0}]},
+{id:"h",cat:"joy",size:"w",month:7,title:"Learn to play the ukulele",note:"",steps:[{t:"Buy a ukulele",d:0},{t:"Play 3 songs",d:0}]}]};
+
+let S;
+const load=()=>{try{const r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return JSON.parse(JSON.stringify(SAMPLE))};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+S=load();
+let filter="all",editing=null,dragId=null;
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const catOf=c=>CATS[c]?c:"growth";
+
+const MOTIF={
+health:'<circle cx="100" cy="100" r="90" fill="none" stroke="currentColor" stroke-width="12"/><circle cx="100" cy="100" r="58" fill="none" stroke="currentColor" stroke-width="12"/><circle cx="100" cy="100" r="26" fill="currentColor"/>',
+travel:[0,1,2,3,4].map(i=>`<path d="M0 ${40+i*34} q25 -22 50 0 t50 0 t50 0 t50 0" fill="none" stroke="currentColor" stroke-width="11"/>`).join(''),
+career:'<path d="M10 190 V150 H55 V110 H100 V70 H145 V30 H190 V190 Z" fill="currentColor"/>',
+money:[0,1,2,3].map(i=>`<ellipse cx="100" cy="${165-i*34}" rx="78" ry="24" fill="none" stroke="currentColor" stroke-width="11"/>`).join(''),
+love:'<circle cx="72" cy="105" r="58" fill="none" stroke="currentColor" stroke-width="12"/><circle cx="128" cy="105" r="58" fill="currentColor" fill-opacity=".7"/>',
+growth:'<path d="M100 195 V80" stroke="currentColor" stroke-width="12"/><path d="M100 120 C40 120 20 70 25 30 C75 30 100 70 100 120Z M100 90 C150 90 178 55 175 15 C125 15 100 45 100 90Z" fill="currentColor"/>',
+home:'<path d="M20 100 L100 25 L180 100 V190 H20Z" fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="round"/><rect x="78" y="120" width="44" height="70" fill="currentColor"/>',
+joy:Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<line x1="${100+30*Math.cos(a)}" y1="${100+30*Math.sin(a)}" x2="${100+90*Math.cos(a)}" y2="${100+90*Math.sin(a)}" stroke="currentColor" stroke-width="12" stroke-linecap="round"/>`}).join('')+'<circle cx="100" cy="100" r="18" fill="currentColor"/>'};
+
+const done=it=>it.steps.length>0&&it.steps.every(s=>s.d);
+
+function renderTop(){
+  const all=S.items.flatMap(i=>i.steps),n=all.filter(s=>s.d).length,p=all.length?Math.round(n/all.length*100):0;
+  $("pct").textContent=p+"%";$("arc").setAttribute("stroke-dasharray",`${2.64*p} 264`);
+  const now=new Date(),start=new Date(2027,0,1),end=new Date(2028,0,1),day=864e5;
+  if(now<start){const d=Math.ceil((start-now)/day);$("cd").textContent=`${d} day${d===1?"":"s"} until 2027 begins · ${n} of ${all.length} milestones already reached`}
+  else if(now<end){const d=Math.ceil((end-now)/day);$("cd").textContent=`${d} day${d===1?"":"s"} left in 2027 · ${n} of ${all.length} milestones reached`}
+  else $("cd").textContent=`2027 is complete · ${n} of ${all.length} milestones reached`;
+  if(document.activeElement!==$("w"))$("w").value=S.word||"";
+  if(document.activeElement!==$("mantra"))$("mantra").value=S.mantra||"";
+}
+function renderBar(){
+  const used=Object.keys(CATS).filter(c=>S.items.some(i=>catOf(i.cat)===c));
+  $("bar").innerHTML=`<button class="chip" data-f="all" aria-pressed="${filter==="all"}">All ${S.items.length}</button>`+
+    used.map(c=>`<button class="chip" data-f="${c}" style="--c:var(--${c})" aria-pressed="${filter===c}"><i></i>${CATS[c][0]}</button>`).join('')+
+    `<span class="spacer"></span><button class="btn" id="add">+ Add a vision</button>`;
+}
+function renderBoard(){
+  const list=S.items.filter(i=>filter==="all"||catOf(i.cat)===filter);
+  $("board").innerHTML=list.length?list.map(it=>{const c=catOf(it.cat),k=it.steps.filter(s=>s.d).length;
+    return `<article class="tile ${esc(it.size)} ${done(it)?"done":""}" tabindex="0" draggable="true" data-id="${esc(it.id)}" style="--c:var(--${c});--t:${CATS[c][1]}">
+      <svg class="m" viewBox="0 0 200 200" aria-hidden="true">${MOTIF[c]}</svg>
+      <span class="cat">${CATS[c][0]} · ${MONTHS[(it.month||12)-1]}</span>
+      <h3>${esc(it.title)}</h3>${it.note?`<p>${esc(it.note)}</p>`:""}
+      <div class="ft">${it.steps.length?`<div class="dots">${it.steps.map(s=>`<span class="${s.d?"on":""}"></span>`).join('')}</div>${k}/${it.steps.length}`:"No milestones yet"}</div>
+    </article>`}).join(''):`<div class="empty"><div><b>Nothing here yet.</b><br>Add a vision to start your board.</div></div>`;
+}
+function renderMonths(){
+  const now=new Date(),cur=now.getFullYear()===2027?now.getMonth():-1;
+  $("months").innerHTML=MONTHS.map((m,i)=>`<div class="mo ${i===cur?"now":""}"><h4>${m}</h4>${S.items.filter(it=>(it.month||12)===i+1).map(it=>`<button class="pin ${done(it)?"done":""}" data-id="${esc(it.id)}" style="--c:var(--${catOf(it.cat)})">${esc(it.title)}</button>`).join('')}</div>`).join('');
+}
+const render=()=>{renderTop();renderBar();renderBoard();renderMonths()};
+
+// editor
+$("fc").innerHTML=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join('');
+$("fm").innerHTML=MONTHS.map((m,i)=>`<option value="${i+1}">${m} 2027</option>`).join('');
+let draft=[];
+function drawSteps(){
+  $("steps").innerHTML=draft.map((s,i)=>`<div class="step"><input type="checkbox" data-i="${i}" ${s.d?"checked":""} aria-label="Done"><input type="text" data-i="${i}" value="${esc(s.t)}" maxlength="60" aria-label="Milestone ${i+1}" style="font:16px inherit;padding:8px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink)"><button type="button" class="x" data-rm="${i}" aria-label="Remove">×</button></div>`).join('')||`<span style="color:var(--soft);font-size:14px">Break it into a few steps you can tick off.</span>`;
+}
+function openEdit(id){
+  const it=S.items.find(i=>i.id===id);editing=it||null;
+  $("dt").textContent=it?"Edit vision":"New vision";$("del").hidden=!it;
+  $("ft").value=it?.title||"";$("fn").value=it?.note||"";
+  $("fc").value=it?catOf(it.cat):(filter!=="all"?filter:"health");$("fm").value=it?.month||6;$("fs").value=it?.size||"s";
+  draft=it?it.steps.map(s=>({...s})):[{t:"",d:0}];drawSteps();
+  $("dlg").showModal();setTimeout(()=>$("ft").focus(),30);
+}
+$("steps").addEventListener("input",e=>{const i=e.target.dataset.i;if(i==null)return;if(e.target.type==="checkbox")draft[i].d=e.target.checked?1:0;else draft[i].t=e.target.value});
+$("steps").addEventListener("click",e=>{const r=e.target.dataset.rm;if(r!=null){draft.splice(+r,1);drawSteps()}});
+$("addStep").onclick=()=>{draft.push({t:"",d:0});drawSteps();const ins=$("steps").querySelectorAll("input[type=text]");ins[ins.length-1]?.focus()};
+$("cancel").onclick=()=>$("dlg").close();
+$("del").onclick=()=>{if(!editing)return;if($("del").dataset.sure!=="1"){$("del").dataset.sure="1";$("del").textContent="Tap again to delete";return}
+  S.items=S.items.filter(i=>i!==editing);save();$("dlg").close();render()};
+$("dlg").addEventListener("close",()=>{$("del").dataset.sure="";$("del").textContent="Delete"});
+$("frm").addEventListener("submit",e=>{e.preventDefault();const t=$("ft").value.trim();if(!t)return;
+  const v={title:t,note:$("fn").value.trim(),cat:$("fc").value,month:+$("fm").value,size:$("fs").value,steps:draft.filter(s=>s.t.trim()).map(s=>({t:s.t.trim(),d:s.d?1:0}))};
+  if(editing)Object.assign(editing,v);else S.items.unshift({id:Date.now().toString(36),...v});
+  save();$("dlg").close();render()});
+
+// interactions
+document.addEventListener("click",e=>{
+  const f=e.target.closest("[data-f]");if(f){filter=f.dataset.f;renderBar();renderBoard();return}
+  if(e.target.closest("#add")){openEdit(null);return}
+  const t=e.target.closest(".tile,.pin");if(t)openEdit(t.dataset.id);
+});
+$("board").addEventListener("keydown",e=>{const t=e.target.closest(".tile");if(t&&(e.key==="Enter"||e.key===" ")){e.preventDefault();openEdit(t.dataset.id)}});
+$("board").addEventListener("dragstart",e=>{const t=e.target.closest(".tile");if(!t)return;dragId=t.dataset.id;t.classList.add("dragging");e.dataTransfer.effectAllowed="move";try{e.dataTransfer.setData("text/plain",dragId)}catch(_){}});
+$("board").addEventListener("dragend",()=>{dragId=null;renderBoard()});
+$("board").addEventListener("dragover",e=>{if(!dragId)return;e.preventDefault();const t=e.target.closest(".tile");if(!t||t.dataset.id===dragId)return;
+  const a=S.items.findIndex(i=>i.id===dragId),b=S.items.findIndex(i=>i.id===t.dataset.id);if(a<0||b<0)return;
+  const [m]=S.items.splice(a,1);S.items.splice(b,0,m);save();renderBoard();
+  $("board").querySelector(`[data-id="${CSS.escape(dragId)}"]`)?.classList.add("dragging")});
+$("w").addEventListener("input",e=>{S.word=e.target.value;save()});
+$("mantra").addEventListener("input",e=>{S.mantra=e.target.value;save()});
+$("rs").onclick=()=>{const b=$("rs");if(b.dataset.sure!=="1"){b.dataset.sure="1";b.textContent="Tap again: this replaces your board";setTimeout(()=>{b.dataset.sure="";b.textContent="Reset to sample"},4000);return}
+  S=JSON.parse(JSON.stringify(SAMPLE));filter="all";save();render();b.dataset.sure="";b.textContent="Reset to sample"};
+$("bk").onclick=()=>{$("bt").value=JSON.stringify(S);$("bmsg").textContent="";$("bdlg").showModal()};
+$("bclose").onclick=()=>$("bdlg").close();
+$("bcopy").onclick=async()=>{try{await navigator.clipboard.writeText($("bt").value);$("bmsg").textContent="Copied."}catch(e){$("bt").select();$("bmsg").textContent="Select all and copy the text above."}};
+$("brest").onclick=()=>{try{const d=JSON.parse($("bt").value);if(!Array.isArray(d.items))throw 0;
+  d.items=d.items.filter(i=>i&&i.title).map((i,n)=>({id:String(i.id||"r"+n),title:String(i.title),note:String(i.note||""),cat:catOf(i.cat),month:Math.min(12,Math.max(1,+i.month||12)),size:["s","w","t","b"].includes(i.size)?i.size:"s",steps:Array.isArray(i.steps)?i.steps.map(s=>({t:String(s.t||""),d:s.d?1:0})):[]}));
+  S={word:String(d.word||""),mantra:String(d.mantra||""),items:d.items};save();render();$("bmsg").textContent="Restored."}catch(e){$("bmsg").textContent="That doesn't look like a board backup."}};
+
+render();
+}
+</script>
+</body>
+</html>
